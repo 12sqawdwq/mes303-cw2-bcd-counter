@@ -2,6 +2,10 @@
 \usepackage[margin=2cm,includefoot]{geometry}
 \usepackage{amsmath,booktabs,graphicx}
 \graphicspath{{../}}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
 \usepackage[hidelinks]{hyperref}
 % Fill in before submission.
 \newcommand{\studentname}{Student name}
@@ -60,7 +64,7 @@ Corner and supply & Typical (\texttt{tt}), $V_{DD}=1.1$\,V, $T=25\,^\circ$C \\
 \subsection{Theoretical sizing and predictions}
 All devices are GPDK045 \texttt{nmos1v} and \texttt{pmos1v} with $L=45$\,nm, simulated with the typical corner at 1.1\,V and 25\,$^\circ$C. Table~\ref{tab:t1-devices} lists the parameters extracted from Spectre for the hand calculations. Each resistance is the mean of $V_{DS}/I_D$ at $|V_{DS}|=V_{DD}$ and $V_{DD}/2$ with $|V_{GS}|=V_{DD}$. Drain capacitances include the junctions.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Device parameters for hand calculation (tt, 1.1\,V, 25\,$^\circ$C).}
 \label{tab:t1-devices}
@@ -84,7 +88,7 @@ a ratio of 1.86. The saturation-current ratio alone gives 1.80. A DC sweep place
 
 For a step input, the 50\% delay is $t_p=\ln 2\,R\,C$. The output node carries the 10\,fF load and 0.352\,fF of drain capacitance, so $t_{pHL}=0.693\times6.44\,\text{k}\Omega\times10.35\,\text{fF}=46.2$\,ps and $t_{pLH}=45.9$\,ps. One full output cycle per 10\,ns period gives $P_{sw}=C V_{DD}^2 f=10.35\,\text{fF}\times(1.1\,\text{V})^2\times100\,\text{MHz}=1.25\,\mu$W.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Inverter: hand calculation against schematic simulation with a 20\,ps input edge.}
 \label{tab:t1-inv}
@@ -106,14 +110,14 @@ The buffer drives the same 10\,fF load from an input capacitance of one inverter
 \subsection{Schematic simulation}
 Each cell has its own schematic and symbol, and the buffer instantiates the inverter symbol followed by a 4$\times$ inverter (INVX4, two fingers of 480\,nm NMOS and 900\,nm PMOS). The testbenches use the symbols with a 10\,fF output load, the Task~1 transient stimulus and a dedicated supply for the device under test. Drain and source areas follow the model defaults for each width. Figure~\ref{fig:t1-vtc} shows the DC transfer curves and Table~\ref{tab:t1-pre} the extracted figures. $V_{IL}$ and $V_{IH}$ are the points where the gain magnitude is 1.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/task1/vtc_inv_buf.png}
+\includegraphics[width=0.85\linewidth]{figures/task1/vtc_inv_buf.png}
 \caption{DC transfer curves of the inverter (red) and buffer (yellow) from Virtuoso ViVA, with the $V_{out}=V_{in}$ line (green). Both switch at $V_M=0.540$\,V.}
 \label{fig:t1-vtc}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Schematic simulation, tt, 1.1\,V, 25\,$^\circ$C, 10\,fF load, second cycle.}
 \label{tab:t1-pre}
@@ -135,9 +139,9 @@ Average supply power ($\mu$W) & 1.28 & 1.77 \\
 
 $V_M$ sits 10\,mV below $V_{DD}/2$ because the PMOS was sized for equal delay rather than equal DC current. The buffer multiplies the gains of its two stages, so its transition region narrows to 16\,mV and both noise margins approach $V_M$ and $V_{DD}-V_M$. The rise and fall delays of each cell differ by less than 1.5\,ps, so no further width tuning was needed.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/task1/tran_buf_a_rise.png}
+\includegraphics[width=0.85\linewidth]{figures/task1/tran_buf_a_rise.png}
 \caption{Buffer response to a rising input $A$ (red): internal node $N1$ (yellow) and output $Y$ (green), from Virtuoso ViVA.}
 \label{fig:t1-buf}
 \end{figure}
@@ -147,7 +151,7 @@ The buffer cuts the delay into 10\,fF from 51.9 to 38.8\,ps and the 10--90\% out
 \subsection{Layout, verification and post-layout simulation}
 All cells share a 3.2\,$\mu$m row with 0.4\,$\mu$m Metal1 supply rails, the N-well boundary at 1.6\,$\mu$m and a 0.2\,$\mu$m site grid. Pins are vertical Metal2 bars inset from the cell edges, so neighbouring cells abut and connect on Metal3. The first inverter layout (5.12\,$\mu$m$^2$) runs $A$ and $Y$ to the cell edge and cannot abut, so the buffer uses a compact version with the same transistors (INV\_STD, 0.8$\times$3.2\,$\mu$m) followed by INVX4 (1.0$\times$3.2\,$\mu$m). The abutted buffer occupies 1.8$\times$3.2 = 5.76\,$\mu$m$^2$ (Figure~\ref{fig:t1-buf-layout}).
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\linewidth]{figures/task1/buf_layout.png}\hfill
 \includegraphics[width=0.36\linewidth]{figures/task1/buf_drc_lvs_pass.png}
@@ -157,7 +161,7 @@ All cells share a 3.2\,$\mu$m row with 0.4\,$\mu$m Metal1 supply rails, the N-we
 
 PVS DRC reports no violations for the inverter, INVX4 and buffer, and PVS LVS matches each layout to its schematic. Quantus extracted resistance and capacitance with the kit's typical QRC data. Post-layout simulation uses the schematic testbenches unchanged (Table~\ref{tab:t1-post}, Figure~\ref{fig:t1-buf-post}).
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Theory, schematic and post-layout results with a 10\,fF load.}
 \label{tab:t1-post}
@@ -175,7 +179,7 @@ BUF power ($\mu$W) & 1.71 & 1.77 & 2.02 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\linewidth]{figures/task1/buf_pre_post_a_rise.png}
 \caption{Buffer output for a rising input, schematic (purple) and post-layout (red), from Virtuoso ViVA.}
@@ -186,6 +190,7 @@ Extraction slows the buffer by 26\% ($t_{pd}$ 38.8 to 48.7\,ps) and raises its p
 
 The inverter behaves differently. Its average delay rises only 6\%, but the falling output slows by 8.5\,ps while the rising output speeds up by 2.1\,ps, leaving an 11\,ps imbalance. The rising edge is faster most likely because the drawn PMOS drain area is smaller than the default assumed in the schematic netlist. Sweeping the PMOS width with layout, DRC, LVS and extraction repeated at each step shows that $t_{pHL}$ hardly depends on $W_p$ (59.9--60.6\,ps from 340 to 450\,nm), while $t_{pLH}$ falls from 62.5 to 49.6\,ps. The post-layout delays balance between 350 and 360\,nm, and 360\,nm gives a 0.6\,ps difference. The 450\,nm design is kept so that every comparison uses the same transistors. A cell meant to be symmetric after layout should instead be sized from extracted results, here 360\,nm.
 
+\clearpage
 \section{Task 2: NAND2, pulse detector and JK flip-flop}
 \subsection{Topology and theoretical timing}
 The analysis uses logical effort with the Task 1 inverter as the unit gate ($C_u=0.587$\,fF, $\tau=2.61$\,ps, $p_{inv}=0.60$).
@@ -211,7 +216,7 @@ The pulse reaches the latch 14.3\,ps after the clock edge. Adding the latch and 
 \subsection{Schematic simulation}
 NAND2, PTD and JKFF each have a schematic and symbol built only from the NAND2 and inverter cells (Figure~\ref{fig:t2-jkff}). The flip-flop contains its own PTD. All tests use tt, 1.1\,V, 25\,$^\circ$C, the Task~1 clock (100\,MHz, 20\,ps edges) and 10\,fF on each output.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/task2/jkff_schematic.png}
 \caption{JK flip-flop schematic in Virtuoso: data gating (left), PTD, cross-coupled latch $X$/$\overline{X}$ and output inverters (right).}
@@ -222,7 +227,7 @@ NAND2, PTD and JKFF each have a schematic and symbol built only from the NAND2 a
 
 \paragraph{PTD and pulse width.} Figure~\ref{fig:t2-ptd} shows the pulse inside the flip-flop for chains of 3, 5 and 7 inverters. The measured widths are 27.7, 47.0 and 64.1\,ps. The three-inverter pulse sits inside the predicted 25--30\,ps window, yet the flip-flop never sets. The pulse peaks at about 1.03\,V and turns back early, most likely before $\overline{S}$ falls far enough to flip the latch. The 5- and 7-inverter versions both work, and neither double-toggles, so the real window is wider than the hand estimate: its lower bound lies above 28\,ps and its upper bound above 64\,ps. The step-input model misses that the latch needs a full-swing pulse and that the race-around loop includes the slow output edges of each stage. The 5-inverter chain is used, in the middle of the measured working range.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\linewidth]{figures/task2/ptd_pulse_3_5_7.png}
 \caption{Pulse $P$ inside the flip-flop for 3-, 5- and 7-inverter delay chains (Virtuoso ViVA).}
@@ -231,14 +236,14 @@ NAND2, PTD and JKFF each have a schematic and symbol built only from the NAND2 a
 
 \paragraph{JK flip-flop.} Figure~\ref{fig:t2-seq} applies hold, set, hold, reset, set, three toggles, reset and hold on ten successive rising edges. Every edge produces the expected state, and with $J=K=1$ each edge toggles $Q$ exactly once. Table~\ref{tab:t2-jkff} compares the timing with the hand estimate. Setup and hold were found by bisection to 1\,ps, using as the limit a clock-to-$Q$ delay 10\% above nominal or any missed or extra toggle. A negative setup time means the data may change after the clock edge.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\linewidth]{figures/task2/jkff_sequence.png}
 \caption{JK flip-flop functional test over ten clock edges (Virtuoso ViVA).}
 \label{fig:t2-seq}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{JK flip-flop timing with 10\,fF on $Q$, theory against schematic simulation.}
 \label{tab:t2-jkff}
@@ -260,14 +265,14 @@ The measured clock-to-$Q$ delays are about 50\% longer than predicted, mostly be
 \subsection{Layout, verification and post-layout simulation}
 The layouts reuse the Task~1 row and abut leaf cells hierarchically. NAND2 is 1.2\,$\mu$m wide (3.84\,$\mu$m$^2$), the five-inverter PTD 6.0\,$\mu$m (19.2\,$\mu$m$^2$), and the JK flip-flop 16.4\,$\mu$m (52.5\,$\mu$m$^2$) in a single row (Figure~\ref{fig:t2-layout}). All three pass PVS DRC with no results and LVS with MATCH on the first run, and Quantus extracts them without errors.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/task2/jkff_layout.png}
 \caption{JK flip-flop layout in Virtuoso: one 3.2\,$\mu$m row of abutted inverter, NAND2 and PTD cells, with Metal3 routing between them.}
 \label{fig:t2-layout}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Task 2 schematic and post-layout results (10\,fF on each output).}
 \label{tab:t2-post}
@@ -286,7 +291,7 @@ JKFF power, toggling / ten-edge test ($\mu$W) & 3.57 / 2.55 & 5.87 / 4.28 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\linewidth]{figures/task2/jkff_pre_post_clkq_rise.png}
 \caption{Clock-to-$Q$ for a rising $Q$: schematic (purple) and post-layout (red), from Virtuoso ViVA.}
@@ -295,11 +300,12 @@ JKFF power, toggling / ten-edge test ($\mu$W) & 3.57 / 2.55 & 5.87 / 4.28 \\
 
 The NAND2 behaves like the inverter after extraction: the falling output slows by about 8\,ps and the rising output barely changes. The flip-flop changes much more (Table~\ref{tab:t2-post}, Figure~\ref{fig:t2-post}). Its clock-to-$Q$ delay rises by about 75\%, and the pulse roughly doubles to 96\,ps because every inverter in the delay chain now drives wire capacitance as well as the next gate. The single-row layout makes this worse: the feedback nets from $X$ and $\overline{X}$ and the pulse net run across most of the 16.4\,$\mu$m cell. The flip-flop still passes all ten functional edges after extraction with exactly one toggle per edge for $J=K=1$, so the wider pulse remains inside the race-free range. The price is a 64\% increase in toggling power and a hold time that more than doubles. A two-row layout with the latch beside the gating logic would shorten these nets.
 
+\clearpage
 \section{Task 3: Synchronous BCD counter}
 \subsection{Logic design and theoretical timing}
 Four Task 2 JK flip-flops share one clock, so every bit changes on the same rising edge. Table~\ref{tab:t3-states} gives each transition and the JK inputs it requires. A bit that must toggle needs $J=K=1$, one that must hold needs $J=K=0$, and one that already has the target value leaves the other input free.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{BCD state transitions and JK inputs ($Q_3$ is the most significant bit).}
 \label{tab:t3-states}
@@ -340,14 +346,14 @@ Hold time is not a separate risk. The fastest input change after an edge, $K_1=Q
 \subsection{Schematic simulation}
 The counter schematic instantiates the JKFF symbol four times with a shared clock and builds the next-state logic from three NAND2 and three inverter symbols (Figure~\ref{fig:t3-sch}). Each output $Q_3$--$Q_0$ carries 10\,fF. Check and Save reports no errors; the six warnings are the unused $\overline{Q}$ outputs of the first three flip-flops.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/task3/bcd_schematic.png}
 \caption{Synchronous BCD counter schematic in Virtuoso: four JK flip-flops (top) and the NAND2/inverter next-state logic (bottom).}
 \label{fig:t3-sch}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/task3/bcd_two_decades.png}
 \caption{Counter outputs at 100\,MHz over 22 clock edges, two full decades (Virtuoso ViVA).}
@@ -361,7 +367,7 @@ Over the ten clocks from one settled 0000 to the next, the counter supply delive
 \subsection{Layout, verification and post-layout simulation}
 The counter places the four flip-flops and the next-state logic in one 3.2\,$\mu$m row, 71.6\,$\mu$m long (229.1\,$\mu$m$^2$), with eleven shared nets on Metal3 tracks above the cells (Figure~\ref{fig:t3-layout}). PVS DRC reports no results, LVS matches, and Quantus extracts the layout without errors.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/task3/bcd_layout.png}\\[4pt]
 \includegraphics[width=\linewidth]{figures/task3/bcd_layout_left.png}\\[4pt]
@@ -370,7 +376,7 @@ The counter places the four flip-flops and the next-state logic in one 3.2\,$\mu
 \label{fig:t3-layout}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{BCD counter: theory, schematic and post-layout results.}
 \label{tab:t3-post}
@@ -390,7 +396,7 @@ Energy per count (fJ) & -- & 84.1 & 163.6 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/task3/bcd_post_two_decades.png}
 \caption{Post-layout counter outputs at 100\,MHz over two decades (Virtuoso ViVA). Short spikes on $Q_0$ at each clock edge are capacitive coupling from the clock.}
@@ -403,10 +409,11 @@ The clock reaches the four flip-flops within 0.26\,ps of each other. The clock i
 
 Extraction also reveals coupling that the schematic cannot show. In the extracted netlist, 3.87\,fF of the 12.1\,fF on $Q_0$ couples to the clock, so the two nets share a long stretch of routing. At each rising clock edge a low $Q_0$ is pulled up to 0.147\,V, and the output swings from $-0.146$ to 1.244\,V overall. The other outputs stay within 13\,mV of the rails, with only 0.02\,fF to the clock. The spikes stay far below the 0.54\,V switching threshold, so every functional test passes, but they would reduce noise margin in a larger design. Routing $Q_0$ on a different track or shielding the clock net would remove them.
 
+\clearpage
 \section{Conclusion}
 Every block, from the inverter to the BCD counter, is functionally correct after extraction, passes DRC and LVS, and matches its hand-derived logic. The numbers that matter for design are how far each level of the hierarchy moves from theory to schematic to layout, and what each gain in speed costs.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Summary of theory, schematic and post-layout results (tt, 1.1\,V, 25\,$^\circ$C, 10\,fF loads). Power is the average at 100\,MHz, schematic $\to$ post-layout.}
 \label{tab:summary}
@@ -424,7 +431,7 @@ BCD counter, minimum period & 229 & 131 & 206 & 445 & 8.41 $\to$ 16.36 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\linewidth]{data/summary_delay.comparison.pdf}
 \caption{Theory, schematic and post-layout delay for each block in Table~\ref{tab:summary}.}
@@ -488,7 +495,7 @@ Counter schematic for comparison with the physical hierarchy.
 \section{Additional schematics, checks and waveforms}
 The figures below complete the evidence for each task. All are exported from Virtuoso.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.3\linewidth]{figures/task1/inv_symbol.png}\hfill
 \includegraphics[width=0.3\linewidth]{figures/task1/buf_symbol.png}\hfill
@@ -496,39 +503,39 @@ The figures below complete the evidence for each task. All are exported from Vir
 \caption{Inverter symbol, buffer symbol and INVX4 schematic (two-finger devices).}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.55\linewidth]{figures/task1/invx4_drc_lvs_pass.png}
 \caption{INVX4 DRC and LVS summary.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{figures/task1/buf_pre_post_a_fall.png}\hfill
 \includegraphics[width=0.48\linewidth]{figures/task1/current_buf_vdd.png}
 \caption{Buffer output for a falling input, schematic and post-layout (left), and buffer supply current (right).}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.65\linewidth]{figures/task2/nand2_schematic.png}
 \caption{NAND2 schematic.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{figures/task2/nand2_tran.png}\hfill
 \includegraphics[width=0.48\linewidth]{figures/task2/nand2_drc_lvs_pass.png}
 \caption{NAND2 transient response for each switching input, and its DRC and LVS summary.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/task2/ptd_schematic.png}
 \caption{Pulse transition detector schematic with five delay inverters.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.3\linewidth]{figures/task2/ptd_symbol.png}\hfill
 \includegraphics[width=0.3\linewidth]{figures/task2/jkff_symbol.png}\hfill
@@ -536,21 +543,21 @@ The figures below complete the evidence for each task. All are exported from Vir
 \caption{PTD and JK flip-flop symbols, and the PTD DRC and LVS summary.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{figures/task2/jkff_toggle_jk11.png}\hfill
 \includegraphics[width=0.48\linewidth]{figures/task2/jkff_pre_post_clkq_fall.png}
 \caption{JK flip-flop with $J=K=1$, one toggle per edge (left), and clock-to-$Q$ for a falling $Q$, schematic and post-layout (right).}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{figures/task2/jkff_post_sequence.png}\hfill
 \includegraphics[width=0.48\linewidth]{figures/task2/jkff_drc_lvs_pass.png}
 \caption{Post-layout JK flip-flop functional test and the flip-flop DRC and LVS summary.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.32\linewidth]{figures/task3/bcd_illegal_10.png}\hfill
 \includegraphics[width=0.32\linewidth]{figures/task3/bcd_illegal_12.png}\hfill
@@ -558,7 +565,7 @@ The figures below complete the evidence for each task. All are exported from Vir
 \caption{Counter started in unused states 1010, 1100 and 1110; the traces also pass through 1011, 1101 and 1111.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{figures/task3/bcd_pre_post_clkq.png}\hfill
 \includegraphics[width=0.3\linewidth]{figures/task3/bcd_symbol.png}
@@ -569,7 +576,7 @@ The figures below complete the evidence for each task. All are exported from Vir
 \section{Post-layout PMOS width sweep for the inverter}
 Each point repeats layout generation, DRC, LVS, extraction and post-layout simulation with $W_n=240$\,nm and a 10\,fF load.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{rrrr}
 \toprule
