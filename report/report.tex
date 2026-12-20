@@ -7,9 +7,12 @@
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
 \usepackage[hidelinks]{hyperref}
-% Fill in before submission.
+% Override locally via gitignored report/student_info.tex before submission:
+%   \renewcommand{\studentname}{Your Name}
+%   \renewcommand{\studentid}{12345678}
 \newcommand{\studentname}{Student name}
 \newcommand{\studentid}{Student ID}
+\InputIfFileExists{student_info.tex}{}{}
 \begin{document}
 \hypersetup{pageanchor=false}
 \begin{titlepage}

@@ -1,3 +1,6 @@
+# Local submission override (do not commit PII)
+report/student_info.tex
+
 # LaTeX build artifacts
 report/*.aux
 report/*.log

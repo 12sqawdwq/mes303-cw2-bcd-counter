@@ -40,6 +40,17 @@ make clean
 
 > **Note:** If your environment restricts writes to `~/.texlive`, pass a writable cache directory when building the report, e.g. `TEXMFVAR=/tmp/texmf-var make report`.
 
+### Setting Student Name and ID for Submission
+
+To populate the title page without committing personal identifiers to Git, create a local gitignored file `report/student_info.tex`:
+
+```latex
+\renewcommand{\studentname}{Your Name}
+\renewcommand{\studentid}{12345678}
+```
+
+Then run `make report`. Public builds without this file fall back cleanly to placeholders.
+
 ### Expected Verification Output
 
 `make verify` executes [`scripts/verify_all.py`](../scripts/verify_all.py) and checks:
