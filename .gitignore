@@ -1,0 +1,27 @@
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.pdf
+report/*.fls
+report/*.fdb_latexmk
+report/missfont.log
+
+# Python caches and local environments
+__pycache__/
+*.pyc
+.venv/
+
+# OS files
+.DS_Store
+
+# Cadence / PDK scratch and licensed files (never commit)
+cds.lib
+*.log
+CDS.log*
+libManager.log*
+psf/
+simulation/
+*.scs
+*.oa

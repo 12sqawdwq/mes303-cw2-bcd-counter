@@ -1,0 +1,6 @@
+Case,Theory,Schematic,Post-layout
+INV tpd,46.0,51.9,55.1
+NAND2 tpd,47.6,55.2,59.2
+BUF tpd,24.7,38.8,48.7
+JKFF tcq,92.3,138.0,241.0
+BCD period,131.3,206.0,445.0
