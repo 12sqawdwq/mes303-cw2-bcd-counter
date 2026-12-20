@@ -31,9 +31,26 @@
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-The assignment asks for three building blocks in the GPDK045 45\,nm process, taken through the full design flow: schematic, layout, DRC and LVS, parasitic extraction and post-layout simulation. Each later task reuses the cells of the earlier ones, so the report follows the same order and compares theory, schematic and post-layout results at every level.
+The assignment asks for three building blocks in the GPDK045 45\,nm process, taken through the full design flow: schematic, layout, DRC and LVS, parasitic extraction and post-layout simulation. Each later task reuses the cells of the earlier ones, so the report follows the same order and compares theory, schematic and post-layout results at every level. Table~\ref{tab:tools-process} summarises the EDA tool versions, devices and simulation corner used throughout.
 
-\paragraph{Tools and process.} Cadence Virtuoso IC23.1 for schematics, symbols and layout; Spectre 23.1 for simulation, viewed in ViVA; PVS 23.1 for DRC and LVS; Quantus 23.1 with the kit's typical QRC data for extraction. All devices are the 1.1\,V standard-threshold \texttt{nmos1v} and \texttt{pmos1v} from the GPDK045 v6.0 kit, with $L=45$\,nm, simulated at the typical corner, 1.1\,V and 25\,$^\circ$C.
+\begin{table}[htbp]
+\centering
+\caption{EDA tools, process kit and nominal simulation corner.}
+\label{tab:tools-process}
+\begin{tabular}{ll}
+\toprule
+Item & Specification \\
+\midrule
+Design and layout & Cadence Virtuoso IC23.1 (schematics, symbols, layout) \\
+Circuit simulation & Spectre 23.1, viewed in ViVA \\
+Physical verification & PVS 23.1 (DRC and LVS) \\
+Parasitic extraction & Quantus 23.1 (typical QRC data) \\
+Process kit & GPDK045 v6.0 \\
+Devices & 1.1\,V standard-$V_T$ \texttt{nmos1v} / \texttt{pmos1v}, $L=45$\,nm \\
+Corner and supply & Typical (\texttt{tt}), $V_{DD}=1.1$\,V, $T=25\,^\circ$C \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Common test conditions.} Inputs switch between 0 and 1.1\,V with 20\,ps linear edges and a 10\,ns period (100\,MHz). Every measured output drives 10\,fF to ground. Propagation delays are measured between 50\% crossings and named by the output direction; rise and fall times are measured between 10\% and 90\% of the supply. Power is the energy delivered by a dedicated supply for the device under test over whole periods, divided by the time. Schematic and post-layout runs use identical testbenches, changing only the netlist view.
 
