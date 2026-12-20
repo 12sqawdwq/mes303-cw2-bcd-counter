@@ -267,8 +267,8 @@ The layouts reuse the Task~1 row and abut leaf cells hierarchically. NAND2 is 1.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/task2/jkff_layout.png}
-\caption{JK flip-flop layout in Virtuoso: one 3.2\,$\mu$m row of abutted inverter, NAND2 and PTD cells, with Metal3 routing between them.}
+\includegraphics[width=\linewidth]{figures/task2/jkff_layout_annotated.pdf}
+\caption{Annotated JK flip-flop layout (16.40$\times$3.20\,$\mu$m): single row of abutted inverter, NAND2 and PTD cells sharing Metal1 supply rails with Metal3 inter-cell routing.}
 \label{fig:t2-layout}
 \end{figure}
 
@@ -369,10 +369,8 @@ The counter places the four flip-flops and the next-state logic in one 3.2\,$\mu
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/task3/bcd_layout.png}\\[4pt]
-\includegraphics[width=\linewidth]{figures/task3/bcd_layout_left.png}\\[4pt]
-\includegraphics[width=0.4\linewidth]{figures/task3/bcd_drc_lvs_pass.png}
-\caption{BCD counter layout in Virtuoso: the full 71.6\,$\mu$m row (top), its left half enlarged (middle), and the PVS DRC and LVS summary (bottom).}
+\includegraphics[width=\linewidth]{figures/task3/bcd_layout_annotated.pdf}
+\caption{Engineering layout sheet for the synchronous BCD counter: (a)~full 71.60$\times$3.20\,$\mu$m row rotated vertically showing the four JK flip-flops (65.6\,$\mu$m) and next-state logic (6.0\,$\mu$m); (b)~enlarged detail highlighting supply rails, Metal3 routing channel and vertical Metal2 pins; (c)~PVS physical verification summary (562 DRC checks with 0 violations, LVS MATCH).}
 \label{fig:t3-layout}
 \end{figure}
 

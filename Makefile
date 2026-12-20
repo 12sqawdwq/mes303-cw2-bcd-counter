@@ -22,6 +22,14 @@ plots:
 		echo "Error: need numpy+matplotlib in $(PYTHON) or uv installed to regenerate plots."; \
 		exit 1; \
 	fi
+	@if command -v uv >/dev/null 2>&1; then \
+		uv run scripts/annotate_layouts.py; \
+	elif $(PYTHON) -c "import numpy, matplotlib, PIL" >/dev/null 2>&1; then \
+		$(PYTHON) scripts/annotate_layouts.py; \
+	else \
+		echo "Error: need uv or numpy+matplotlib+pillow to regenerate annotated layouts."; \
+		exit 1; \
+	fi
 
 report:
 	cd $(REPORT_DIR) && $(PDFLATEX) -interaction=nonstopmode -halt-on-error $(REPORT_TEX)
