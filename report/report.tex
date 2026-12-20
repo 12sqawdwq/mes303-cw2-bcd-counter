@@ -58,7 +58,7 @@ Corner and supply & Typical (\texttt{tt}), $V_{DD}=1.1$\,V, $T=25\,^\circ$C \\
 
 \paragraph{Common test conditions.} Inputs switch between 0 and 1.1\,V with 20\,ps linear edges and a 10\,ns period (100\,MHz). Every measured output drives 10\,fF to ground. Propagation delays are measured between 50\% crossings and named by the output direction; rise and fall times are measured between 10\% and 90\% of the supply. Power is the energy delivered by a dedicated supply for the device under test over whole periods, divided by the time. Schematic and post-layout runs use identical testbenches, changing only the netlist view.
 
-\paragraph{Cell conventions.} All layouts share a 3.2\,$\mu$m row with Metal1 supply rails, the N-well boundary at mid-height and a 0.2\,$\mu$m site grid, so cells abut directly. Hand analysis uses device parameters extracted from Spectre and logical effort with the Task~1 inverter as the unit gate. All figures of schematics, layouts, verification results and waveforms are exported from Virtuoso.
+\paragraph{Cell conventions.} All layouts share a 3.2\,$\mu$m row with Metal1 supply rails, the N-well boundary at mid-height and a 0.2\,$\mu$m site grid, so cells abut directly. Hand analysis follows standard CMOS VLSI models~\cite{weste} and logical effort~\cite{sutherland} with device parameters extracted from the GPDK045 v6.0 kit~\cite{gpdkref} and the Task~1 inverter as the unit gate. All figures of schematics, layouts, verification results and waveforms are exported from Virtuoso.
 
 \section{Task 1: Inverter and buffer}
 \subsection{Theoretical sizing and predictions}
@@ -84,7 +84,7 @@ Equal delays need equal pull-up and pull-down resistance. With $R\propto 1/W$, a
 \begin{equation}
 W_p = W_n\,\frac{R_p W_p}{R_n W_n}\bigg|_{\text{measured}} = 240\,\text{nm}\times\frac{6.39\times0.45}{6.44\times0.24} = 446\,\text{nm},
 \end{equation}
-a ratio of 1.86. The saturation-current ratio alone gives 1.80. A DC sweep places $V_M=V_{DD}/2$ between ratios of 2.5 and 3.0, because the switching threshold depends on the threshold voltages ($+0.366$\,V and $-0.405$\,V) as well as the drive ratio. The design targets equal delays, so it uses $W_p=450$\,nm, the nearest 10\,nm step.
+a ratio of 1.86. The saturation-current ratio alone gives 1.80. A DC sweep places $V_M=V_{DD}/2$ between ratios of 2.5 and 3.0, because the switching threshold depends on the threshold voltages ($+0.366$\,V and $-0.405$\,V, consistent with the predictive model report~\cite{gpdkmodel}) as well as the drive ratio. The design targets equal delays, so it uses $W_p=450$\,nm, the nearest 10\,nm step.
 
 For a step input, the 50\% delay is $t_p=\ln 2\,R\,C$. The output node carries the 10\,fF load and 0.352\,fF of drain capacitance, so $t_{pHL}=0.693\times6.44\,\text{k}\Omega\times10.35\,\text{fF}=46.2$\,ps and $t_{pLH}=45.9$\,ps. One full output cycle per 10\,ns period gives $P_{sw}=C V_{DD}^2 f=10.35\,\text{fF}\times(1.1\,\text{V})^2\times100\,\text{MHz}=1.25\,\mu$W.
 
@@ -159,7 +159,7 @@ All cells share a 3.2\,$\mu$m row with 0.4\,$\mu$m Metal1 supply rails, the N-we
 \label{fig:t1-buf-layout}
 \end{figure}
 
-PVS DRC reports no violations for the inverter, INVX4 and buffer, and PVS LVS matches each layout to its schematic. Quantus extracted resistance and capacitance with the kit's typical QRC data. Post-layout simulation uses the schematic testbenches unchanged (Table~\ref{tab:t1-post}, Figure~\ref{fig:t1-buf-post}).
+PVS DRC reports no violations against the GPDK045 design rules~\cite{gpdkdrc} for the inverter, INVX4 and buffer, and PVS LVS matches each layout to its schematic. Quantus extracted resistance and capacitance with the kit's typical QRC data. Post-layout simulation uses the schematic testbenches unchanged (Table~\ref{tab:t1-post}, Figure~\ref{fig:t1-buf-post}).
 
 \begin{table}[htbp]
 \centering
@@ -205,7 +205,7 @@ The analysis uses logical effort with the Task 1 inverter as the unit gate ($C_u
 \end{equation}
 each built as NAND2(INV(NAND2($J$,$\overline{X}$)), $P$) so that only NAND2 and inverter cells are used and $P$ arrives last. Output inverters give $Q=\overline{\overline{X}}$ and $\overline{Q}=\overline{X}$ and isolate the latch from external load. Without them, the 10\,fF load on $X$ slows the latch so much that no pulse width satisfies both bounds below.
 
-A level-triggered JK flip-flop with $J=K=1$ toggles repeatedly while the clock is high, because each new state feeds back to the enabled gates (race-around). The pulse removes this. It must be long enough for the latch to flip and hold, but end before the new state returns to the gating NAND2:
+A level-triggered JK flip-flop with $J=K=1$ toggles repeatedly while the clock is high, because each new state feeds back to the enabled gates (race-around)~\cite{weste}. The pulse removes this. It must be long enough for the latch to flip and hold, but end before the new state returns to the gating NAND2:
 \begin{equation}
 2\,d_{latch}=25.4\,\text{ps}\;\le\; t_{P}\;\le\; d_{\overline{S}}+d_{latch}+d_{data}=30.1\,\text{ps}.
 \end{equation}
