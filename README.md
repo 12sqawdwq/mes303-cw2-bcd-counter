@@ -91,7 +91,7 @@ Source data: [`data/summary_delay.csv`](data/summary_delay.csv) · Comparison ch
 ## Quick Start
 
 ```sh
-git clone <your-repo-url>
+git clone https://github.com/12sqawdwq/mes303-cw2-bcd-counter.git
 cd mes303-cw2-bcd-counter
 
 # Run analytical scripts
